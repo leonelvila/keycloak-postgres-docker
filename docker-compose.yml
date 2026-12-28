@@ -1,4 +1,27 @@
 services:
+    app:
+        build: ./app
+        container_name: family-finance-app
+        environment:
+            - PGHOST=db
+            - PGPORT=5432
+            - PGDATABASE=${APP_POSTGRES_DB}
+            - PGUSER=${APP_POSTGRES_USER}
+            - PGPASSWORD=${APP_POSTGRES_PASSWORD}
+            - APP_URL=${APP_URL}
+            - APP_SESSION_SECRET=${APP_SESSION_SECRET}
+            - APP_CURRENCY=${APP_CURRENCY}
+            - APP_LOCALE=${APP_LOCALE}
+            - APP_TIMEZONE=${APP_TIMEZONE}
+            - OIDC_ISSUER=${APP_OIDC_ISSUER}
+            - OIDC_INTERNAL_ISSUER=http://keycloak:8080/realms/family
+            - OIDC_CLIENT_ID=${APP_OIDC_CLIENT_ID}
+        ports:
+            - "${APP_PORT}:3000"
+        depends_on:
+            db:
+                condition: service_healthy
+
     db:
         image: postgres:alpine
         container_name: keycloak-postgres
@@ -8,6 +31,9 @@ services:
             - KEYCLOAK_POSTGRES_DB=${KEYCLOAK_POSTGRES_DB}
             - KEYCLOAK_POSTGRES_USER=${KEYCLOAK_POSTGRES_USER}
             - KEYCLOAK_POSTGRES_PASSWORD=${KEYCLOAK_POSTGRES_PASSWORD}
+            - APP_POSTGRES_DB=${APP_POSTGRES_DB}
+            - APP_POSTGRES_USER=${APP_POSTGRES_USER}
+            - APP_POSTGRES_PASSWORD=${APP_POSTGRES_PASSWORD}
         volumes:
             - ${DATA_PATH_HOST}/postgres:/var/lib/postgresql
             - ./postgres/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
