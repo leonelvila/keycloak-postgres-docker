@@ -1,6 +1,6 @@
 # Family finance app
 
-A family member signs in through Keycloak, adds an expense or income, and sees the current month's total.
+A family member signs in through Keycloak, adds an expense or income, and sees the current month's total. Everyone in the family sees every transaction and one shared total.
 
 It is a Node.js server that renders plain HTML pages (Express) and stores everything in its own Postgres database. There is no build step and no JavaScript in the browser.
 
@@ -24,7 +24,6 @@ The app needs the `family` realm in Keycloak, with the `family-finance-app` clie
 
 | Guess | Where to change it |
 | --- | --- |
-| Everyone in the family sees every transaction and one shared total | `src/transactions.js` |
 | One installation serves one family | A larger change |
 | One currency, US dollars | `APP_CURRENCY` and `APP_LOCALE` |
 | The month follows UTC | `APP_TIMEZONE`, for example `America/New_York` |
