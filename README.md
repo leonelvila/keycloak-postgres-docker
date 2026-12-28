@@ -47,8 +47,8 @@ Values marked "guess" have not been confirmed.
 | Client ID | `family-finance-app` | Guess |
 | App address | `http://localhost:3000` | Guess |
 | Address the app returns to after sign-in | `http://localhost:3000/auth/callback` | Guess |
-| Role for everyone | `family-member`: adds and sees entries | Guess |
-| Role for managers | `family-admin`: manages the family's settings and all entries | Guess |
+| Role for everyone | `family-member`: adds and sees entries | Confirmed |
+| Role for managers | `family-admin`: manages the family's settings and all entries | Confirmed |
 | Minimum password length | 12 characters | Guess |
 
 Keycloak only puts the roles in the sign-in token, under `realm_access.roles`. The app decides what each role can do. `family-admin` gives no access to the Keycloak admin console.
