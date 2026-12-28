@@ -32,9 +32,11 @@ services:
             - KC_HOSTNAME=${KEYCLOAK_HOSTNAME}
             - KC_HEALTH_ENABLED=${KEYCLOAK_HEALTH_ENABLED}
             - KC_METRICS_ENABLED=${KEYCLOAK_METRICS_ENABLED}
+        volumes:
+            - ./keycloak/import:/opt/keycloak/data/import:ro
         ports:
             - "${KEYCLOAK_HOSTNAME_PORT}:8080"
         depends_on:
             db:
                 condition: service_healthy
-        command: ["start-dev"] # use 'start' for optimized on production
+        command: ["start-dev", "--import-realm"] # use 'start' for optimized on production
